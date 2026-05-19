@@ -1,0 +1,53 @@
+class Atm:
+    def __init__(self):
+        self.pin=""
+        self.amount=0
+        self.Menu()
+    def Menu(self):
+        user_input=input("""Hello , How would you like to proceed !
+                        1.For Set pin
+                        2.For check balance
+                        3.For Withdraw
+                        4.For Deposit
+                        5.For Exit
+                        """)
+        if(user_input=="1"):
+            self.create_pin()
+        elif (user_input=="2"):
+            self.check_balance()
+        elif(user_input=="3"):
+            self.withdraw()
+        elif(user_input=="4"):
+            self.deposit()
+        else:
+            print("Exit Successfully!")
+
+    def create_pin(self):
+            self.pin=input("Enter your pin :")
+            print("Pin Genrated Successfully!")
+    def check_balance(self):
+            temp=input("Enter your pin:")
+            if(temp==self.pin):
+                print(self.amount)
+            else:
+                print("Incorrect Pin!")
+    def withdraw(self):
+            temp=input("Enter your pin:")
+            if(temp==self.pin):
+                amount=int(input("Enter amount"))
+                if(amount<self.amount):
+                  self.amount=self.amount-amount
+                  print("Withdrawl Success!")
+                else:
+                  print("Insufficient Fund!")
+            else:
+                print("Incorrect Pin!")
+    def deposit(self):
+            temp=input("Enter your pin:")
+            if(temp==self.pin):
+                amount=int(input("Enter amount"))
+                self.amount=self.amount+amount
+                print("Deposit Successfully!")
+            else:
+                print("Incorrect Pin!")
+                
