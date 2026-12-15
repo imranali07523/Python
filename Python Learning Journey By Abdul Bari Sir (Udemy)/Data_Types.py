@@ -9,6 +9,8 @@ print(z,type(z))
 
 a=5+2j
 print(a,type(a))
+k=complex(5,6)
+print(k)
 
 c=[2,4,6,8]
 print(list,type(c))
